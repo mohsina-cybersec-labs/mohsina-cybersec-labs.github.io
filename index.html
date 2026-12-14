@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mohsin Adan | Professional Portfolio</title>
+<meta name="description" content="Professional portfolio of Mohsin Adan, cybersecurity student at George Mason University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1F3864;
+    --navy-deep: #13223d;
+    --ink: #1c2430;
+    --muted: #5b6573;
+    --line: #e3e7ee;
+    --paper: #f6f7f9;
+    --card: #ffffff;
+    --accent: #2f6fb3;
+    --radius: 10px;
+    --max: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.65; font-size: 16.5px; }
+  a { color: var(--accent); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(19,34,61,.97); backdrop-filter: blur(6px); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+  nav .brand { color: #fff; font-weight: 700; text-decoration: none; letter-spacing: .2px; white-space: nowrap; }
+  nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+  nav ul::-webkit-scrollbar { display: none; }
+  nav ul a { color: #c9d4e6; text-decoration: none; font-size: 14px; font-weight: 500; padding: 8px 10px; border-radius: 6px; white-space: nowrap; }
+  nav ul a:hover, nav ul a.active { color: #fff; background: rgba(255,255,255,.09); }
+
+  /* hero */
+  header.hero { background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 100%); color: #fff; padding: 72px 0 64px; }
+  .hero h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: clamp(36px, 5vw, 52px); line-height: 1.1; margin: 0 0 10px; }
+  .hero .role { font-size: 17px; color: #c9d4e6; margin: 0 0 26px; }
+  .hero .intro { max-width: 700px; font-size: 18px; color: #e8edf5; margin: 0 0 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+  .chip { font-size: 13px; font-weight: 500; border: 1px solid rgba(255,255,255,.25); color: #e8edf5; padding: 5px 11px; border-radius: 999px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14.5px; text-decoration: none; padding: 10px 16px; border-radius: 8px; border: 1px solid transparent; }
+  .btn.primary { background: #fff; color: var(--navy-deep); }
+  .btn.ghost { color: #fff; border-color: rgba(255,255,255,.35); }
+  .btn.outline { color: var(--navy); border-color: var(--line); background: #fff; }
+  .btn.outline:hover { border-color: var(--navy); }
+
+  /* sections */
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section:nth-of-type(even) { background: #fff; }
+  .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+  h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.2; margin: 0 0 14px; color: var(--navy-deep); }
+  h3 { font-size: 19px; margin: 0 0 8px; color: var(--navy-deep); }
+  h4 { font-size: 15px; margin: 22px 0 4px; color: var(--navy-deep); }
+  .lede { color: var(--muted); max-width: 720px; margin: 0 0 30px; }
+  .prose { max-width: 760px; }
+  .prose p { margin: 0 0 16px; }
+  .prose h3 { margin-top: 30px; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  section:nth-of-type(even) .card { background: var(--paper); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .doc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .doc-head p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; }
+  .pdf { width: 100%; height: 720px; border: 1px solid var(--line); border-radius: 8px; background: #fff; display: block; }
+  .note { font-size: 14px; color: var(--muted); }
+
+  /* roadmap timeline */
+  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 8px 0 26px; }
+  .tl { border-top: 4px solid var(--navy); }
+  .tl .when { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+  .tl ul { margin: 8px 0 0; padding-left: 18px; }
+  .tl li { margin-bottom: 6px; }
+
+  /* video */
+  .video { position: relative; aspect-ratio: 16 / 9; width: 100%; max-width: 760px; border-radius: var(--radius); overflow: hidden; background: #0f1b30; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video .placeholder { position: absolute; inset: 0; display: grid; place-items: center; color: #c9d4e6; text-align: center; padding: 20px; }
+
+  /* artifacts */
+  .artifact { margin-bottom: 26px; }
+  .artifact .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 14px; }
+  .tag { font-size: 12.5px; background: #eaf0f8; color: var(--navy); padding: 3px 9px; border-radius: 999px; font-weight: 500; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 6px 0 18px; }
+  .three div { border-left: 3px solid var(--accent); padding-left: 12px; }
+  .three h4 { margin: 0 0 4px; }
+  .three p { margin: 0; font-size: 15px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+  summary + * { margin-top: 12px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 18px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .stat b { display: block; font-size: 22px; color: var(--navy-deep); line-height: 1.2; }
+  .stat span { font-size: 13px; color: var(--muted); }
+
+  footer { background: var(--navy-deep); color: #c9d4e6; padding: 30px 0; font-size: 14px; }
+  footer a { color: #fff; }
+
+  @media (max-width: 860px) {
+    .grid2, .timeline, .three { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .pdf { height: 520px; }
+    nav .brand { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#home">Mohsin Adan</a>
+    <ul>
+      <li><a href="#summary">Executive Summary</a></li>
+      <li><a href="#documents">Resume &amp; Letter</a></li>
+      <li><a href="#roadmap">Career Roadmap</a></li>
+      <li><a href="#pitch">Elevator Pitch</a></li>
+      <li><a href="#artifacts">Professional Work</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="wrap">
+    <h1>Mohsin Adan</h1>
+    <p class="role">Cybersecurity, B.A.S. Candidate at George Mason University &nbsp;|&nbsp; CompTIA Security+ &nbsp;|&nbsp; Incoming Leidos SOC Intern</p>
+    <p class="intro">I build security work on real systems, not just classroom labs. I've assessed my own business against the NIST Cybersecurity Framework, run a honeypot that recorded about 4 million attacks, and built a SOC lab that detects real attack techniques. My goal is to start as a SOC analyst and grow into governance, risk, and compliance.</p>
+    <div class="chips">
+      <span class="chip">B.A.S. Cybersecurity, GMU (May 2028)</span>
+      <span class="chip">A.A.S. Cybersecurity, NVCC, Cum Laude</span>
+      <span class="chip">Security+ (SY0-701)</span>
+      <span class="chip">Founder, Adan Property Solutions LLC</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="docs/Mohsin-Adan-Resume.pdf" target="_blank" rel="noopener">View Resume</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/mohsin-adan-544177411/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/mohsina-cybersec-labs" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section id="summary">
+  <div class="wrap">
+    <p class="eyebrow">Professional Introduction</p>
+    <h2>Executive Summary</h2>
+    <div class="prose">
+      <h3>Professional Introduction</h3>
+      <p>I am a junior at George Mason University working toward a Bachelor of Applied Science with a concentration in Cybersecurity, and I expect to graduate in May 2028. I transferred to Mason through the ADVANCE program after earning my Associate of Applied Science in Cybersecurity from Northern Virginia Community College, where I graduated cum laude. The BAS lets me build on that hands-on technical training with upper-level coursework, and I finished my first semester at Mason with a 4.0. In August 2026, I passed the CompTIA Security+ exam. Outside of class, I work as a private armed security officer for Homeland Security Services, and I run Adan Property Solutions, a small real estate lead generation business I started in 2024. I also refereed youth soccer for five years. Next summer, I will start a cybersecurity internship in a security operations center (SOC) at Leidos. My goal is to become a SOC analyst and later move into governance, risk, and compliance (GRC).</p>
+      <h3>Strengths and Contributions</h3>
+      <p>My top five CliftonStrengths are Positivity, Communication, Connectedness, Developer, and Activator. Communication shows up most in my writing. When I assessed my own business against the NIST Cybersecurity Framework, I wrote a 38-page report in plain language so that someone without a security background could understand the risks and act on them. Activator showed up during my internship search. I sent more than 100 applications this fall, and instead of letting rejections slow me down, I used each one to adjust my resume and interview answers. I also try to think critically about my own work. In my SOC lab, I went back and audited the detection rules I had written. I found one rule that labeled the wrong event and another that almost fired on the monitoring tool's own scans, and I fixed both before publishing. In my honeypot project, I first described the attacks as one sequence of phases, but when I checked the full data, I saw five separate campaigns running at the same time, so I corrected my report. My security job has taught me professionalism under pressure, since I have to stay calm, follow procedure, and write clear incident reports.</p>
+      <h3>Portfolio Highlights</h3>
+      <p>This portfolio starts with my professional documents: my resume, a targeted cover letter, and my LinkedIn profile. The cover letter now uses feedback from Dr. Harris to explain what my BAS degree adds instead of just calling myself a cybersecurity student. My Career Roadmap lays out where I want to be in one, three, and five years and the habits I will use to get there, and this version adds the strengths and boundary changes she asked for. My elevator pitch video shows how I introduce myself in under a minute, which matters because my mock interview showed me my answers ran close to three minutes. For outside evidence, I chose three projects I built on my own time: a NIST CSF risk assessment of my business, a honeypot threat intelligence report, and a SOC detection lab. Each one is published on GitHub with the full write-up. Finally, my reflection explains how feedback and self-review changed almost every piece in this portfolio. Together, these pieces show how I went from having projects and ambition to having a clear plan and the tools to carry it out.</p>
+      <h3>Professional Vision</h3>
+      <p>I want to become a security professional that people and organizations can trust, especially small and growing businesses that look protected on paper but have no way to detect an attack. My plan is to start as a Tier 1 SOC analyst, grow into a Tier 2 role, and then move into GRC, where I can help organizations make better decisions about risk. In the long run, I hope to start my own cybersecurity consulting firm. I still have a lot to learn. I want to build hands-on experience with tools like Splunk and Nessus, learn federal compliance standards such as NIST SP 800-53, and earn CompTIA CySA+. I also want to keep improving how I communicate out loud and how I work on a team, since most of my projects so far have been solo. I plan to keep learning after graduation, including a part-time master's degree, because security changes too fast for anyone to stop.</p>
+      <p class="note"><a href="docs/Executive-Summary.pdf" target="_blank" rel="noopener">Download the Executive Summary (PDF, APA format)</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="documents">
+  <div class="wrap">
+    <p class="eyebrow">Professional Documents</p>
+    <h2>Resume, Cover Letter, and LinkedIn</h2>
+    <p class="lede">My current resume and a targeted cover letter, both revised with instructor feedback and checked against my published project data.</p>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="doc-head">
+        <div><h3>Current Resume</h3><p>One page. Every number on it traces back to a published project.</p></div>
+        <a class="btn outline" href="docs/Mohsin-Adan-Resume.pdf" target="_blank" rel="noopener">Open PDF</a>
+      </div>
+      <iframe class="pdf" src="docs/Mohsin-Adan-Resume.pdf#view=FitH" title="Mohsin Adan resume"></iframe>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="doc-head">
+        <div><h3>Current Cover Letter</h3><p>Targeted to Tevora's Enterprise Risk Management internship for the BAS 300 Final Resume and Cover Letter assignment, revised to explain what my B.A.S. adds.</p></div>
+        <a class="btn outline" href="docs/Mohsin-Adan-Cover-Letter.pdf" target="_blank" rel="noopener">Open PDF</a>
+      </div>
+      <iframe class="pdf" src="docs/Mohsin-Adan-Cover-Letter.pdf#view=FitH" title="Mohsin Adan cover letter"></iframe>
+    </div>
+
+    <div class="card">
+      <div class="doc-head">
+        <div><h3>LinkedIn Profile</h3><p>Headline, About section, experience, Security+ credential, and project links.</p></div>
+        <a class="btn outline" href="https://www.linkedin.com/in/mohsin-adan-544177411/" target="_blank" rel="noopener">View LinkedIn Profile</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <p class="eyebrow">Career Development</p>
+    <h2>Career Roadmap</h2>
+    <p class="lede">My Personal Legend is to protect people and growing businesses from the kind of fraud that reached my family. The revised roadmap below adds the changes Dr. Harris asked for: it ties my Connectedness and Activator strengths to specific obstacles and sets a weekly boundary so my Developer strength does not overcommit me.</p>
+    <div class="timeline">
+      <div class="card tl">
+        <div class="when">Year 1 &middot; 2027</div>
+        <h3>Get in the room</h3>
+        <ul>
+          <li>Complete the Leidos SOC internship (starts May 17, 2027)</li>
+          <li>Close tool gaps: Splunk, Nessus, NIST SP 800-53</li>
+          <li>Publish my SOC automation project</li>
+        </ul>
+      </div>
+      <div class="card tl">
+        <div class="when">Year 3 &middot; 2028 to 2029</div>
+        <h3>Start the career</h3>
+        <ul>
+          <li>Graduate from GMU in May 2028</li>
+          <li>Start as a Tier 1 SOC Analyst by late 2028</li>
+          <li>Earn CompTIA CySA+ and join ISACA or ISSA</li>
+        </ul>
+      </div>
+      <div class="card tl">
+        <div class="when">Year 5 &middot; 2030 to 2032</div>
+        <h3>Grow into GRC</h3>
+        <ul>
+          <li>Advance to Tier 2 SOC Analyst</li>
+          <li>Complete a part-time master's degree</li>
+          <li>Move into GRC and lay groundwork for my own consultancy</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="doc-head">
+        <div><h3>Career Roadmap and Strategic Action Plan (Revised)</h3><p>APA paper, references, the full 1, 3, and 5 year action plan table, and my Canva visual roadmap.</p></div>
+        <div class="btns">
+          <a class="btn outline" href="docs/Career-Roadmap-Revised.pdf" target="_blank" rel="noopener">Open PDF</a>
+          <a class="btn outline" href="https://canva.link/8o4qr3p1a50e465" target="_blank" rel="noopener">Canva Visual Roadmap</a>
+        </div>
+      </div>
+      <iframe class="pdf" src="docs/Career-Roadmap-Revised.pdf#view=FitH" title="Career Roadmap"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="pitch">
+  <div class="wrap">
+    <p class="eyebrow">Career Development</p>
+    <h2>Elevator Pitch</h2>
+    <div class="video" id="pitch-video" data-youtube-id="">
+      <div class="placeholder">Elevator pitch video coming soon.</div>
+    </div>
+    <div class="prose" style="margin-top:24px">
+      <h3>How I'll use this pitch</h3>
+      <p>I can use this pitch at career fairs and networking events, where I usually have less than a minute to explain who I am before the conversation moves on. It also works as my answer to "tell me about yourself" at the start of interviews, including future conversations about a return offer at Leidos or a full-time SOC role. My mock interview showed that my answers ran close to three minutes, so practicing a pitch under one minute is training me to lead with what matters most. I can also change the last line for each audience, asking a recruiter about open roles or asking a GRC professional for an informational interview.</p>
+    </div>
+  </div>
+</section>
+
+<section id="artifacts">
+  <div class="wrap">
+    <p class="eyebrow">Academic and Professional Evidence</p>
+    <h2>Professional Work Samples</h2>
+    <p class="lede">Three projects I built outside of BAS 300 on my own time and equipment. Each one is published on GitHub with the full write-up, and the reports are embedded below.</p>
+
+    <div class="card artifact">
+      <h3>1. Security Risk Assessment of Adan Property Solutions (NIST CSF 2.0)</h3>
+      <div class="meta"><span class="tag">GRC</span><span class="tag">NIST CSF 2.0</span><span class="tag">Risk register</span><span class="tag">38-page report</span></div>
+      <div class="stats">
+        <div class="stat"><b>106</b><span>CSF 2.0 subcategories reviewed</span></div>
+        <div class="stat"><b>43</b><span>assets inventoried</span></div>
+        <div class="stat"><b>22</b><span>scored risks in the register</span></div>
+        <div class="stat"><b>29,000+</b><span>consumer records in scope</span></div>
+      </div>
+      <div class="three">
+        <div><h4>What it is</h4><p>A full security risk assessment of my own real estate lead generation business, which stores consumer records in a cloud CRM and sends messages through the Twilio API. I mapped its assets and data flows, built an ATT&amp;CK-based threat model, scored 22 risks, and wrote a prioritized remediation plan (POA&amp;M).</p></div>
+        <div><h4>Why it matters</h4><p>It is a real production environment, not a lab. The key finding was that the business was well protected but poorly instrumented: none of the fully implemented controls were in Detect, Respond, or Recover, so an attack could go unnoticed. This project is also the foundation for my planned BAS capstone on how small businesses can use the NIST CSF. I am still working through the remediation plan.</p></div>
+        <div><h4>Skills it shows</h4><p>Risk assessment, NIST CSF 2.0, threat modeling with MITRE ATT&amp;CK, vendor risk, data flow mapping, compliance (TCPA, A2P 10DLC, Do Not Call), and writing for a non-technical decision-maker.</p></div>
+      </div>
+      <div class="btns">
+        <a class="btn outline" href="docs/NIST-CSF-Risk-Assessment.pdf" target="_blank" rel="noopener">Open report (PDF)</a>
+        <a class="btn outline" href="https://github.com/mohsina-cybersec-labs/Adan-Property-Solutions-nist-csf-risk-assessment" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <details><summary>Read the report here</summary><iframe class="pdf" src="docs/NIST-CSF-Risk-Assessment.pdf#view=FitH" title="NIST CSF risk assessment report" loading="lazy"></iframe></details>
+    </div>
+
+    <div class="card artifact">
+      <h3>2. Honeypot Threat Intelligence Report</h3>
+      <div class="meta"><span class="tag">Threat intelligence</span><span class="tag">T-Pot</span><span class="tag">Elastic Stack</span><span class="tag">Python</span></div>
+      <div class="stats">
+        <div class="stat"><b>21</b><span>days exposed to the internet</span></div>
+        <div class="stat"><b>~4M</b><span>attack events recorded</span></div>
+        <div class="stat"><b>43,095</b><span>unique source IPs</span></div>
+        <div class="stat"><b>1</b><span>genuine CVE exploit attempt</span></div>
+      </div>
+      <div class="three">
+        <div><h4>What it is</h4><p>I deployed a 39-container T-Pot honeypot on a hardened cloud server, left it open to the internet for 21 days, and analyzed the attacks it recorded. I parsed nearly 3 million events from raw logs with Python and wrote a report on who attacked, how, and from where.</p></div>
+        <div><h4>Why it matters</h4><p>It shows what attackers actually do: mostly guess passwords, rarely exploit vulnerabilities. Out of about 4 million attacks, only one was a genuine CVE exploit attempt. The SIP honeypot also caught a phone fraud campaign, the same kind of crime that hit my grandfather. I first read the traffic as one campaign in phases, then corrected it to five operators running at once.</p></div>
+        <div><h4>Skills it shows</h4><p>Cloud deployment and hardening, Docker, Elastic Stack, log parsing with Python, threat intelligence, MITRE ATT&amp;CK mapping, data visualization, and documenting limitations honestly.</p></div>
+      </div>
+      <div class="btns">
+        <a class="btn outline" href="docs/Honeypot-Threat-Intelligence-Report.pdf" target="_blank" rel="noopener">Open report (PDF)</a>
+        <a class="btn outline" href="https://github.com/mohsina-cybersec-labs/honeypot-threat-intelligence" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <details><summary>Read the report here</summary><iframe class="pdf" src="docs/Honeypot-Threat-Intelligence-Report.pdf#view=FitH" title="Honeypot threat intelligence report" loading="lazy"></iframe></details>
+    </div>
+
+    <div class="card artifact">
+      <h3>3. SOC Detection Lab (Wazuh SIEM)</h3>
+      <div class="meta"><span class="tag">Security operations</span><span class="tag">Wazuh</span><span class="tag">Sysmon</span><span class="tag">MITRE ATT&amp;CK</span></div>
+      <div class="stats">
+        <div class="stat"><b>5</b><span>attack scenarios run</span></div>
+        <div class="stat"><b>7</b><span>ATT&amp;CK techniques across 6 tactics</span></div>
+        <div class="stat"><b>8</b><span>custom detection rules</span></div>
+        <div class="stat"><b>5:1</b><span>best signal-to-noise reduction</span></div>
+      </div>
+      <div class="three">
+        <div><h4>What it is</h4><p>An isolated three-machine lab: a Windows 11 endpoint with Sysmon, a Wazuh SIEM server, and a Kali attacker. I ran attacks like brute force, malicious PowerShell, and a UAC bypass, wrote custom rules to detect each one, and documented every scenario as an analyst write-up.</p></div>
+        <div><h4>Why it matters</h4><p>This is the daily work of a SOC analyst, which is my target role and the focus of my Leidos internship. After finishing, I audited my own rules and found one that labeled the wrong event and one that almost fired on the monitoring tool's own scans, then fixed and retested both.</p></div>
+        <div><h4>Skills it shows</h4><p>SIEM administration, detection engineering, Windows event and Sysmon logging, alert tuning, MITRE ATT&amp;CK mapping, and incident write-ups.</p></div>
+      </div>
+      <div class="btns">
+        <a class="btn outline" href="https://github.com/mohsina-cybersec-labs/wazuh-soc-detection-lab" target="_blank" rel="noopener">View lab on GitHub</a>
+        <a class="btn outline" href="https://github.com/mohsina-cybersec-labs/wazuh-soc-detection-lab/tree/main/scenarios" target="_blank" rel="noopener">Analyst write-ups</a>
+        <a class="btn outline" href="https://github.com/mohsina-cybersec-labs/wazuh-soc-detection-lab/blob/main/TUNING.md" target="_blank" rel="noopener">Tuning audit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reflection">
+  <div class="wrap">
+    <p class="eyebrow">Reflection</p>
+    <h2>Professional Revision and Career Readiness Reflection</h2>
+    <div class="prose">
+      <h3>Revision and Improvement Summary</h3>
+      <p>The pieces that needed the most revision were my resume, my cover letter, and my Career Roadmap. My resume went through more versions than anything else I wrote this semester. In August I rebuilt it from scratch and cut everything I could not back up with real work. In September I audited every number on it against my published GitHub projects and found claims that were slightly off. "Operate a SOC lab" became "built," "16 of 106 controls" became "16 of 98 in-scope subcategories," and I removed a 3.9 GPA because it was an in-progress average, not an official one. Later, a scan of one tailored resume scored only 48 against the job posting. I learned to use the posting's exact wording on facts I could prove, and the next version scored 79.</p>
+      <p>For my cover letter, Dr. Harris told me to stop opening with "I'm a cybersecurity student" and to explain what my Bachelor of Applied Science adds. The portfolio version now opens by connecting my associate degree's technical training to my upper-level coursework at Mason. On my Career Roadmap, she asked me to tie two strengths to specific deserts and to explain how I will keep my Developer strength from overcommitting me. I added a paragraph linking Connectedness to the clearance wait and Activator to slow hiring cycles, plus a Sunday calendar check with my father as my boundary. During my own review, I also switched the essay to consistent American spelling and cut filler so it stayed within the page limit.</p>
+      <p>Self-review changed my projects too. I had written that my SOC lab had zero false positives, but when I audited my notes I found one misclassified rule and one near miss, and I fixed both. My honeypot report first described the attacks as one campaign in phases, but the data showed five separate operators running at once. My Executive Summary draft said I "found two rules that were wrong," so I corrected that sentence to match what really happened. Even my elevator pitch changed: my mock interview showed my answers ran close to three minutes, so the final pitch is under one minute.</p>
+      <h3>Feedback, Revision, and Professional Practice</h3>
+      <p>In a professional setting, other people make decisions based on your work. If a report or a resume overstates something, the damage is not just a lower grade; it is lost trust. Reviewing work before it goes out is how professionals catch mistakes while they are still cheap to fix. Employers value people who can accept and apply feedback because it means a manager can correct something once instead of three times, and it shows the employee cares more about getting it right than about being right.</p>
+      <p>In cybersecurity this happens constantly. When I start in a SOC at Leidos, my incident tickets will be reviewed by senior analysts, and a ticket that is unclear or wrong can send the next shift in the wrong direction. Detection rules go through testing and tuning before they are trusted, which is exactly what I had to do in my lab. Later in GRC, risk assessments and audit reports go through several rounds of review with managers and clients before they are final, and a single wrong number can change how a company spends its security budget.</p>
+      <h3>Career Readiness and NACE Competencies</h3>
+      <p>The NACE competency I developed most through this portfolio is Professionalism, which NACE connects to integrity, accountability, and dependable work habits. In security, professionalism is not just showing up on time. Analysts handle sensitive data and write findings that leaders act on, so being accurate and honest about limits matters as much as technical skill.</p>
+      <p>Building and refining this portfolio made that real for me. Every time I found an error in my own work, I had a choice to leave it or correct it publicly, and correcting it was the professional move even when it made my results look less impressive. Accepting Dr. Harris's feedback and revising each piece also showed me that a first draft is rarely the final version. These habits will carry into my Leidos internship, where my work will be reviewed by people with years more experience, and into my BAS capstone, where my research on how small businesses can apply the NIST Cybersecurity Framework will need to hold up to the same kind of review. Most of all, this assignment taught me to treat feedback as part of the job, not a judgment on me.</p>
+      <p class="note"><a href="docs/Revision-and-Career-Readiness-Reflection.pdf" target="_blank" rel="noopener">Download the reflection (PDF)</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Mohsin Adan &nbsp;|&nbsp; <a href="mailto:mohsinadan24@gmail.com">mohsinadan24@gmail.com</a> &nbsp;|&nbsp; <a href="https://www.linkedin.com/in/mohsin-adan-544177411/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;|&nbsp; <a href="https://github.com/mohsina-cybersec-labs" target="_blank" rel="noopener">GitHub</a><br>
+    BAS 300 Final Professional Portfolio, George Mason University, December 2026
+  </div>
+</footer>
+
+<script>
+  // Elevator pitch: set data-youtube-id on #pitch-video to the YouTube video ID.
+  (function () {
+    var box = document.getElementById('pitch-video');
+    var id = (box.getAttribute('data-youtube-id') || '').trim();
+    if (!id) return;
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
+      '?rel=0" title="Mohsin Adan elevator pitch" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+  })();
+  // Highlight the current section in the nav.
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav ul a'));
+    if (!('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach(function (s) { obs.observe(s); });
+  })();
+</script>
+</body>
+</html>
